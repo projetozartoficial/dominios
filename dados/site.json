@@ -28,7 +28,7 @@
       "descricao": "A extensão mais conhecida do mundo.",
       "modo": "afiliado",
       "parceiro": "Namecheap",
-      "link": "https://SEU-LINK-DE-AFILIADO-NAMECHEAP/?dominio={dominio}",
+      "link": "https://namecheap.pxf.io/c/8325201/1632743/5618?u=https%3A%2F%2Fwww.namecheap.com%2Fdomains%2Fregistration%2Fresults%2F%3Fdomain%3D{dominio}",
       "rdap": "https://rdap.verisign.com/com/v1/domain/"
     },
     {
@@ -36,7 +36,7 @@
       "descricao": "Boa alternativa quando o .com já tem dono.",
       "modo": "afiliado",
       "parceiro": "Namecheap",
-      "link": "https://SEU-LINK-DE-AFILIADO-NAMECHEAP/?dominio={dominio}",
+      "link": "https://namecheap.pxf.io/c/8325201/1632743/5618?u=https%3A%2F%2Fwww.namecheap.com%2Fdomains%2Fregistration%2Fresults%2F%3Fdomain%3D{dominio}",
       "rdap": "https://rdap.verisign.com/net/v1/domain/"
     },
     {
