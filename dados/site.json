@@ -27,40 +27,80 @@
       "tld": "com",
       "descricao": "A extensão mais conhecida do mundo.",
       "modo": "afiliado",
-      "parceiro": "Namecheap",
-      "link": "https://namecheap.pxf.io/c/8325201/1632743/5618?u=https%3A%2F%2Fwww.namecheap.com%2Fdomains%2Fregistration%2Fresults%2F%3Fdomain%3D{dominio}",
+      "parceiros": [
+        {
+          "nome": "Spaceship",
+          "link": "https://spaceship.sjv.io/c/8325201/1794549/21274?u=https%3A%2F%2Fwww.spaceship.com%2Fdomains%2F%3Fdomain%3D{dominio}"
+        },
+        {
+          "nome": "Namecheap",
+          "link": "https://namecheap.pxf.io/c/8325201/1632743/5618?u=https%3A%2F%2Fwww.namecheap.com%2Fdomains%2Fregistration%2Fresults%2F%3Fdomain%3D{dominio}"
+        }
+      ],
       "rdap": "https://rdap.verisign.com/com/v1/domain/"
     },
     {
       "tld": "net",
       "descricao": "Boa alternativa quando o .com já tem dono.",
       "modo": "afiliado",
-      "parceiro": "Namecheap",
-      "link": "https://namecheap.pxf.io/c/8325201/1632743/5618?u=https%3A%2F%2Fwww.namecheap.com%2Fdomains%2Fregistration%2Fresults%2F%3Fdomain%3D{dominio}",
+      "parceiros": [
+        {
+          "nome": "Spaceship",
+          "link": "https://spaceship.sjv.io/c/8325201/1794549/21274?u=https%3A%2F%2Fwww.spaceship.com%2Fdomains%2F%3Fdomain%3D{dominio}"
+        },
+        {
+          "nome": "Namecheap",
+          "link": "https://namecheap.pxf.io/c/8325201/1632743/5618?u=https%3A%2F%2Fwww.namecheap.com%2Fdomains%2Fregistration%2Fresults%2F%3Fdomain%3D{dominio}"
+        }
+      ],
       "rdap": "https://rdap.verisign.com/net/v1/domain/"
     },
     {
       "tld": "org",
       "descricao": "Comum em projetos, comunidades e ONGs.",
       "modo": "afiliado",
-      "parceiro": "Dynadot",
-      "link": "https://SEU-LINK-DE-AFILIADO-DYNADOT/?dominio={dominio}",
+      "parceiros": [
+        {
+          "nome": "Spaceship",
+          "link": "https://spaceship.sjv.io/c/8325201/1794549/21274?u=https%3A%2F%2Fwww.spaceship.com%2Fdomains%2F%3Fdomain%3D{dominio}"
+        },
+        {
+          "nome": "Dynadot",
+          "link": "https://SEU-LINK-DE-AFILIADO-DYNADOT/?dominio={dominio}"
+        }
+      ],
       "rdap": "https://rdap.publicinterestregistry.org/rdap/domain/"
     },
     {
       "tld": "dev",
       "descricao": "Feita para desenvolvedores. Exige HTTPS.",
       "modo": "afiliado",
-      "parceiro": "Dynadot",
-      "link": "https://SEU-LINK-DE-AFILIADO-DYNADOT/?dominio={dominio}",
+      "parceiros": [
+        {
+          "nome": "Spaceship",
+          "link": "https://spaceship.sjv.io/c/8325201/1794549/21274?u=https%3A%2F%2Fwww.spaceship.com%2Fdomains%2F%3Fdomain%3D{dominio}"
+        },
+        {
+          "nome": "Dynadot",
+          "link": "https://SEU-LINK-DE-AFILIADO-DYNADOT/?dominio={dominio}"
+        }
+      ],
       "rdap": "https://pubapi.registry.google/rdap/domain/"
     },
     {
       "tld": "io",
       "descricao": "Popular entre startups e produtos de tecnologia.",
       "modo": "afiliado",
-      "parceiro": "Dynadot",
-      "link": "https://SEU-LINK-DE-AFILIADO-DYNADOT/?dominio={dominio}",
+      "parceiros": [
+        {
+          "nome": "Spaceship",
+          "link": "https://spaceship.sjv.io/c/8325201/1794549/21274?u=https%3A%2F%2Fwww.spaceship.com%2Fdomains%2F%3Fdomain%3D{dominio}"
+        },
+        {
+          "nome": "Dynadot",
+          "link": "https://SEU-LINK-DE-AFILIADO-DYNADOT/?dominio={dominio}"
+        }
+      ],
       "rdap": ""
     }
   ]

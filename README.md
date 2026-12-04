@@ -73,7 +73,7 @@ Tudo fica em **`dados/site.json`**:
 | Ícone da aba (logo na URL) | `identidade.favicon` (coroa + Z). Para celular existe também o `apple-touch-icon.png` |
 | Seu nome e e-mail (rodapé e políticas) | `empresa.responsavel` e `empresa.email`. No modo afiliado, só esses dois aparecem. Razão social, CNPJ e endereço só aparecem se houver revenda |
 | Preços de revenda | `preco` e `renovacao` de cada extensão |
-| Link de afiliado | `link` da extensão. Use `{dominio}` onde entra o domínio pesquisado |
+| Links de afiliado | `parceiros` de cada extensão: uma lista de `{ "nome", "link" }`. Use `{dominio}` onde entra o domínio pesquisado. Cada parceiro com link pronto vira um botão; links com `SEU-LINK` ficam escondidos |
 | Ligar o back-end | `api.url` (ex.: `https://api.seudominio.com.br`) |
 | Google Analytics | `analytics.googleAnalyticsId` (só carrega se o visitante aceitar) |
 

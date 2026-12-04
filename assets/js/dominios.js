@@ -112,14 +112,27 @@ export async function verificarDisponibilidade(dominio, extensao, config) {
 }
 
 /**
- * Monta o link do parceiro trocando {dominio} pelo domínio pesquisado.
+ * Lista de parceiros de uma extensão. Aceita o formato novo
+ * ("parceiros": [{nome, link}, ...]) e o antigo ("parceiro" + "link").
+ * @returns {Array<{nome: string, link: string}>}
+ */
+export function parceirosDa(extensao) {
+  if (Array.isArray(extensao.parceiros)) {
+    return extensao.parceiros;
+  }
+  return extensao.parceiro ? [{ nome: extensao.parceiro, link: extensao.link }] : [];
+}
+
+/**
+ * Monta o link de um parceiro trocando {dominio} pelo domínio pesquisado.
+ * @param {{link: string}} parceiro - um item de "parceiros" (ou a própria extensão, no formato antigo)
  * @returns {string|null} link pronto, ou null se ainda não foi configurado
  */
-export function linkDoParceiro(extensao, dominio) {
-  if (!extensao.link || extensao.link.includes("SEU-LINK")) {
+export function linkDoParceiro(parceiro, dominio) {
+  if (!parceiro.link || parceiro.link.includes("SEU-LINK")) {
     return null;
   }
-  return extensao.link.replace("{dominio}", encodeURIComponent(dominio));
+  return parceiro.link.replace("{dominio}", encodeURIComponent(dominio));
 }
 
 /** Textos de cada situação, usados nos resultados. */

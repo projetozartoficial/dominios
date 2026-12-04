@@ -9,6 +9,7 @@ import {
   regraDaExtensao,
   verificarDisponibilidade,
   linkDoParceiro,
+  parceirosDa,
   TEXTO_STATUS,
 } from "./dominios.js";
 import { formatarPreco, escaparHtml, notificar } from "./util.js";
@@ -31,7 +32,7 @@ function textoPreco(extensao) {
   if (extensao.modo === "revenda") {
     return `${formatarPreco(extensao.preco)}<small>no 1º ano · renova por ${formatarPreco(extensao.renovacao)}/ano</small>`;
   }
-  return `Preço na ${escaparHtml(extensao.parceiro)}<small>a compra é feita no site do parceiro</small>`;
+  return `Preço no site do parceiro<small>compare e escolha onde registrar</small>`;
 }
 
 function montarVitrine() {
@@ -40,7 +41,7 @@ function montarVitrine() {
       const selo =
         extensao.modo === "revenda"
           ? '<span class="selo selo--revenda">Compra aqui</span>'
-          : `<span class="selo">${escaparHtml(extensao.parceiro)}</span>`;
+          : `<span class="selo">${parceirosDa(extensao).map((p) => escaparHtml(p.nome)).join(" · ")}</span>`;
 
       return `
         <article class="cartao">
@@ -84,27 +85,39 @@ function montarAcao(extensao, dominio, status) {
     return aviso + botao;
   }
 
-  // Afiliado ou externo: leva para o parceiro
-  const link = linkDoParceiro(extensao, dominio);
-  const tipo = extensao.modo === "afiliado" ? "Link de parceiro (afiliado)." : "Site oficial do registro.";
-  const explicacao = `<span>Você será levado à ${escaparHtml(extensao.parceiro)}. ${tipo}</span>`;
+  // Afiliado: um botão para cada parceiro com link pronto
+  const prontos = parceirosDa(extensao)
+    .map((parceiro) => ({ nome: parceiro.nome, link: linkDoParceiro(parceiro, dominio) }))
+    .filter((parceiro) => parceiro.link);
 
-  if (!link) {
-    return `${explicacao}<button type="button" class="botao botao--secundario botao--pequeno" disabled>Link em breve</button>`;
+  if (prontos.length === 0) {
+    return `<span>Registro feito no site de um parceiro.</span>
+      <button type="button" class="botao botao--secundario botao--pequeno" disabled>Link em breve</button>`;
   }
 
-  const rel = extensao.modo === "afiliado" ? "sponsored noopener" : "noopener";
-  return `${explicacao}
-    <a class="botao botao--pequeno" href="${escaparHtml(link)}" target="_blank" rel="${rel}">
-      Registrar na ${escaparHtml(extensao.parceiro)}<span class="somente-leitor"> (abre em nova aba)</span>
-    </a>`;
+  const explicacao =
+    prontos.length > 1
+      ? "<span>Escolha onde registrar. Links de parceiros (afiliados).</span>"
+      : `<span>Você será levado à ${escaparHtml(prontos[0].nome)}. Link de parceiro (afiliado).</span>`;
+
+  const botoes = prontos
+    .map(
+      (parceiro, posicao) => `
+      <a class="botao botao--pequeno${posicao > 0 ? " botao--secundario" : ""}" href="${escaparHtml(parceiro.link)}"
+         target="_blank" rel="sponsored noopener">
+        Registrar na ${escaparHtml(parceiro.nome)}<span class="somente-leitor"> (abre em nova aba)</span>
+      </a>`
+    )
+    .join("");
+
+  return `${explicacao}<span class="botoes-parceiros">${botoes}</span>`;
 }
 
 function precoDoResultado(extensao) {
   if (extensao.modo === "revenda") {
     return `${formatarPreco(extensao.preco)}<small>renova por ${formatarPreco(extensao.renovacao)}/ano</small>`;
   }
-  return `<small>Preço na ${escaparHtml(extensao.parceiro)}</small>`;
+  return "<small>Preço no parceiro</small>";
 }
 
 /** Atualiza um item da lista quando a verificação termina. */

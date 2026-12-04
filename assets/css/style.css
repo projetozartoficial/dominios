@@ -598,6 +598,12 @@ textarea::placeholder {
 }
 
 
+.botoes-parceiros {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
 /* 8. Seções ---------------------------------------------- */
 
 /* Grade de extensões */
